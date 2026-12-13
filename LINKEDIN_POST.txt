@@ -1,0 +1,22 @@
+Round 4 of "Fight against Float" is live! Round 4 smashes through the 6x barrier, reaching up to 6.72x faster than Float64!
+
+In pure Python stdlib on a single CPU core, with strictly 0 rounding drift.
+Measured results (Float64 vs. Round 3 vs. Round 4):
+
+1D Thermal Pipe (100,000 steps):
+▶ 370.2 ms -> 78.2 ms (R3) -> 79.4 ms (R4)
+▶ Result: 4.66x faster than Float64 (at CPython loop-overhead floor) | Drift: 0
+
+2D Chip Heat Grid (2,500 steps):
+▶ 247.7 ms -> 49.1 ms (R3) -> 36.8 ms (R4)
+▶ Result: 1.33x faster than R3 | 6.72x faster than Float64 | Drift: 0
+
+What changed in Round 4 (verified with 0 sorry in Lean 4):
+▶ Eliminated all per-step row & column slice allocations in 2D
+▶ Unrolled the entire 289-cell (17x17) symmetry grid directly into CPython local registers
+▶ Kept 3.94x (1D) and 3.77x (2D) memory savings with 0 external libraries
+
+Together with Gemini as my AI engineering and Lean 4 formalization partner, I will keep pushing this open benchmark step by step. Every round lives in its own clean repository so you can clone and test each version in 5 seconds.
+
+Link to the Round 4 repo is in the first comment!
+#AI #Python #Benchmarking #PerformanceEngineering #Lean4
